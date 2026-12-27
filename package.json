@@ -1,0 +1,1 @@
+{"name":"silverpath","type":"module","engines":{"node":"22.x"},"scripts":{"build":"node build.mjs","start":"node server/index.js","test":"node test.mjs && node test-ui.mjs"},"dependencies":{"ioredis":"5.4.1","three":"0.180.0","ws":"8.18.3"}}

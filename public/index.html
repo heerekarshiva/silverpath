@@ -1,0 +1,35 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-status-bar-style content=black-translucent><link rel=manifest href=/public/app.webmanifest><title>Silverpath</title>
+<link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}body{margin:0;overflow:hidden;font:16px Fredoka,system-ui,sans-serif;color:#123f45;background:#9fd3d6}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}[hidden]{display:none!important}
+.panel{position:fixed;inset:0;margin:auto;width:min(340px,92vw);height:max-content;max-height:96vh;overflow:auto;display:grid;gap:8px;padding:20px;background:#f2fbf8ee;border-radius:28px 28px 28px 6px}
+h1{font-size:46px;margin:0;line-height:1}p{margin:0}button,input{font:inherit;padding:10px 14px;border-radius:14px;border:2px solid #123f45;background:#fff;color:inherit}
+button{cursor:pointer;font-weight:600}.main{background:#ff7a6b}input{user-select:text;-webkit-user-select:text;min-width:0}.row{display:flex;gap:8px}.row>*{flex:1}#colors button{height:36px}[aria-pressed=true]{outline:3px solid #123f45;outline-offset:2px}
+.hud{position:fixed;padding:8px 12px;background:#f2fbf8dd;border-radius:14px;white-space:pre-line}
+#top{left:8px;top:calc(8px + env(safe-area-inset-top))}#menuBtn{position:fixed;right:8px;top:calc(8px + env(safe-area-inset-top))}
+#friends:empty{display:none}#friends{right:8px;top:70px}#feed{position:fixed;top:110px;width:100%;text-align:center;pointer-events:none;font-weight:600}
+progress{width:180px;display:block;accent-color:#8b7cf6}
+#pad{position:fixed;left:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:120px;height:120px;border-radius:50%;background:#fff6;border:2px solid #fff;touch-action:none}
+#acts{position:fixed;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px}#acts button{min-width:72px;height:60px;touch-action:none}
+@media(pointer:fine){#pad,#acts{display:none}}
+body{color:#fff4e8;height:100dvh;overscroll-behavior:none;background:#35274f}
+.panel,.hud{background:#2b1e46b8;backdrop-filter:blur(12px);border:1px solid #ffd9b844}
+button,input{background:#ffffff1c;border:1px solid #ffd9b866;color:inherit}.main{background:linear-gradient(#ffb36b,#ff6f61);color:#2b1e46}
+[aria-pressed=true]{outline-color:#fff4e8}h1{color:#ffd29a}
+#acts button{width:74px;height:74px;border-radius:50%;background:#2b1e4699}#acts [data-key=KeyE]{background:#8b7cf6cc}#acts [data-key=Space]{background:#ff7a6bcc}
+#pad{background:radial-gradient(#ffffff66 0 24%,#2b1e4655 26%)}
+@media(max-height:500px){.panel{padding:12px;gap:5px}h1{font-size:30px}#acts button{width:58px;height:58px}}
+</style>
+<canvas></canvas>
+<section id=menu class=panel><h1>Silverpath</h1><p>Your slime turns solid. Build bridges to the pink bloom, and walk on everyone else’s.</p>
+<input id=nick maxlength=16 aria-label=Nickname><div id=colors class=row></div>
+<button id=public class=main>Play now</button><div class=row><button id=solo>Play solo</button><button id=create>Create room</button></div>
+<div class=row><input id=roomCode maxlength=5 placeholder="Room code" aria-label="Room code"><button id=join>Join room</button></div>
+<p id=err role=alert></p><button id=snd></button><p><small>Hold E to lay a bridge as you walk. WASD move, drag to look, Space jump, Shift sprint, 1–3 emote, Esc pause.</small></p></section>
+<div id=hud hidden><div class=hud id=top><b>Room <span id=code></span>, players <span id=count></span></b><div id=goal></div><progress id=slime max=100 aria-label=Slime></progress></div>
+<button id=menuBtn>Menu</button><div class=hud id=friends></div><div id=pad aria-label=Joystick></div>
+<div id=acts><button id=wave>Wave</button><button data-key=ShiftLeft>Sprint</button><button data-key=KeyE>Slime</button><button data-key=Space>Jump</button></div></div>
+<section id=pause class=panel hidden><h1>Paused</h1><button id=resume class=main>Resume</button><button id=copy>Copy invite link</button><button id=snd2></button><button id=leave>Leave room</button></section>
+<div id=feed aria-live=polite></div>
+<script type=importmap>{"imports":{"three":"/three/three.module.js","three/addons/":"/addons/"}}</script><script type=module src=/src/main.js></script>
